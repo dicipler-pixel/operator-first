@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# SCRIPT: atlas_gate.py
+"""Check the shape and local evidence of Atlas records without running submissions."""
+import argparse
+import json
+from pathlib import Path, PureWindowsPath
+import re
+import stat
+
+TEXT = ("id", "origin", "destination", "operator", "preserved", "lost",
+        "conditions", "failure", "evidence", "novelty", "next_question")
+GRADES = ("proved", "exhaustively replayed", "measured", "open")
+FILES = ("replay", "receipt", "control")
+PLACEHOLDER = re.compile(
+    r"(?:to[ -]?do|tbd|tbc|fixme|n/?a|none|null|unknown|placeholder|dummy|"
+    r"fill (?:this )?in|to be (?:determined|completed)|x{2,}|<[^>]*>|\[[^]]*\])",
+    re.I,
+)
+
+
+def _object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
+def _invalid_number(value):
+    raise ValueError(f"invalid JSON number {value}")
+
+
+def _text(value):
+    if not isinstance(value, str):
+        return False
+    core = value.strip().strip(" .:?!-")
+    return (any(ch.isalnum() for ch in core)
+            and not PLACEHOLDER.fullmatch(core)
+            and not re.search(r"[\ud800-\udfff]", value))
+
+
+def _file(path):
+    # Check each component before descending, including the record's parents.
+    for part in (*reversed(path.parents), path):
+        if part.is_symlink():
+            raise ValueError("symlinks are forbidden")
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError("expected a regular file")
+    with path.open("rb") as f:
+        if not any(chunk.strip() for chunk in iter(lambda: f.read(65536), b"")):
+            raise ValueError("empty or whitespace-only file")
+
+
+def validate(path):
+    """Return all detected errors for one JSON record, or an empty list."""
+    path = Path(path)
+    try:
+        _file(path)
+        data = json.loads(path.read_text(encoding="utf-8"),
+                          object_pairs_hook=_object, parse_constant=_invalid_number)
+    except (ValueError, OSError, RecursionError) as exc:
+        return [f"cannot read record: {exc}"]
+    if not isinstance(data, dict):
+        return ["expected a JSON object"]
+    errors = []
+    version = data.get("schema_version")
+    if type(version) is not int or version != 1:
+        errors.append("schema_version must be the integer 1")
+    for key in TEXT:
+        if not _text(data.get(key)):
+            errors.append(f"{key}: missing text or placeholder")
+    if data.get("grade") not in GRADES:
+        errors.append("grade must be one of " + ", ".join(GRADES))
+    refs = data.get("references")
+    if not isinstance(refs, list) or not refs:
+        errors.append("references must be a nonempty array")
+    else:
+        for i, ref in enumerate(refs):
+            if (not _text(ref) or re.fullmatch(r"\s*#?B\d+\s*", ref, re.I)
+                    or not re.search(r"\w.{2,}\w", ref)):
+                errors.append(f"references[{i}]: name an edition or source")
+    for key in FILES:
+        name = data.get(key)
+        if (not isinstance(name, str) or not name or PureWindowsPath(name).anchor
+                or "\\" in name or any(c in name for c in "\0\r\n")
+                or any(p in ("", ".", "..") for p in name.split("/"))):
+            errors.append(f"{key}: expected a local relative file path")
+            continue
+        target = path.parent / name
+        if target == path or (key == "receipt" and name in (data.get("replay"), data.get("control"))):
+            errors.append(f"{key}: record and receipt require separate files")
+            continue
+        try:
+            _file(target)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{key}: {exc}")
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("records", nargs="+", type=Path)
+    failed = False
+    for path in parser.parse_args().records:
+        errors = validate(path)
+        failed |= bool(errors)
+        print(f"{'FAIL' if errors else 'PASS'} {str(path)!r}")
+        for error in errors:
+            print(f"  {error}")
+    return int(failed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

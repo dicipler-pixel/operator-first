@@ -1,0 +1,39 @@
+# SCRIPT: atlas.yml
+name: Atlas
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  atlas-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Atlas intake from base revision
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          if git cat-file -e "$BASE_SHA:tools/checks/atlas/preflight.py" 2>/dev/null; then
+            for file in atlas_gate.py preflight.py; do
+              git show "$BASE_SHA:tools/checks/atlas/$file" > "$RUNNER_TEMP/$file"
+            done
+            python3 "$RUNNER_TEMP/preflight.py" operator "$BASE_SHA"
+          else
+            echo "Bootstrap PR only. Base revision has no Atlas checker yet."
+          fi
+  atlas-tests:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools/checks/atlas -v

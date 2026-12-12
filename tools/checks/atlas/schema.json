@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Atlas research record v1",
+  "description": "Structural contract. atlas_gate.py additionally checks duplicate keys, placeholders, unqualified card IDs and local file evidence. Independent review determines mathematical validity.",
+  "type": "object",
+  "required": [
+    "schema_version", "id", "origin", "destination", "operator", "preserved",
+    "lost", "conditions", "failure", "evidence", "novelty", "next_question",
+    "grade", "references", "replay", "receipt", "control"
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "path": {
+      "description": "Nonempty regular file in this record's folder or a descendant, with slash separators and no symlinks.",
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/\\\\\\r\\n]+(?:/[^/\\\\\\r\\n]+)*$"
+    }
+  },
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "id": {"$ref": "#/$defs/text"},
+    "origin": {"$ref": "#/$defs/text"},
+    "destination": {"$ref": "#/$defs/text"},
+    "operator": {"$ref": "#/$defs/text"},
+    "preserved": {"$ref": "#/$defs/text"},
+    "lost": {"$ref": "#/$defs/text"},
+    "conditions": {"$ref": "#/$defs/text"},
+    "failure": {"$ref": "#/$defs/text"},
+    "evidence": {"$ref": "#/$defs/text"},
+    "novelty": {"$ref": "#/$defs/text"},
+    "next_question": {"$ref": "#/$defs/text"},
+    "grade": {"enum": ["proved", "exhaustively replayed", "measured", "open"]},
+    "references": {
+      "description": "Name the edition or source for each reference. A bare card number is ambiguous.",
+      "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}
+    },
+    "replay": {"$ref": "#/$defs/path"},
+    "receipt": {"$ref": "#/$defs/path"},
+    "control": {"$ref": "#/$defs/path"}
+  }
+}
