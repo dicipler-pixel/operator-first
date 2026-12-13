@@ -27,12 +27,32 @@ def canonical_id(value):
     return isinstance(value, str) and bool(re.fullmatch(ID_PATTERN, value))
 
 
+def _after_span(ticks, tail, lines, index):
+    """Consume a matched inline span, which can cross soft line breaks."""
+    closer = re.compile(r"(?<!`)" + ticks + r"(?!`)")
+    cursor = index
+    while True:
+        match = closer.search(tail)
+        if match:
+            return tail[match.end():], cursor
+        if cursor == len(lines):
+            return None
+        tail = lines[cursor]
+        if not tail.strip() or re.match(r" {0,3}(?:`{3,}|~{3,}|>|#{1,6}\s)", tail):
+            return None
+        cursor += 1
+
+
 def packet_grade(readme, expected):
     """Strict field for registered packets. Leave legacy multi-claim prose to its own rule."""
     values = []
     fence = None
     hidden_until = None
-    for line in readme.splitlines():
+    lines = readme.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        index += 1
         if fence:
             if re.fullmatch(r" {0,3}" + fence[0] + "{%d,}" % len(fence) + r"[ \t]*", line):
                 fence = None
@@ -54,18 +74,23 @@ def packet_grade(readme, expected):
                 line = line[end + len(hidden_until):]
                 hidden_until = None
                 continue
-            tag = re.search(r"`+|<!--|<(pre|code|script|style|textarea)\b[^>]*>", line, re.I)
+            tag = re.search(r"\\[\\<`]|`+|<!--|<(pre|code|script|style|textarea)\b[^>]*>", line, re.I)
             if not tag:
                 visible += line
                 break
             visible += line[:tag.start()]
+            if tag[0].startswith("\\"):
+                # An escaped opener is visible text, not a hidden block.
+                visible += tag[0]
+                line = line[tag.end():]
+                continue
             if tag[0].startswith("`"):
-                # Only an equal-length run closes a Markdown code span. Keep
-                # its text visible, but never interpret example tags in it.
-                end = re.search(r"(?<!`)" + tag[0] + r"(?!`)", line[tag.end():])
-                stop = tag.end() + (end.end() if end else 0)
-                visible += line[tag.start():stop]
-                line = line[stop:]
+                # Keep a visible marker even when the example spans lines.
+                visible += tag[0]
+                line = line[tag.end():]
+                after = _after_span(tag[0], line, lines, index)
+                if after is not None:
+                    line, index = after
                 continue
             if tag[1] and tag[1].lower() in ("pre", "code", "textarea"):
                 # The rendered content is visible. Retain a marker so a

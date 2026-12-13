@@ -97,6 +97,20 @@ class Grade(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "found 2"):
                     packet_grade("Grade: open\n" + text, "measured")
 
+    def test_multiline_and_escaped_openers(self):
+        from atlas_gate import packet_grade
+        for example in ("`<!--\nfoo`", "`<pre>\nfoo`", r"\<pre>", r"\<!--",
+                        "``a\n` <pre>\nb``", "`a\n<!--\nb`"):
+            with self.subTest(example=example):
+                text = f"Example {example} in prose.\n\nGrade: open\n"
+                self.assertEqual(packet_grade(text, "open"), "open")
+                with self.assertRaisesRegex(ValueError, "found 2"):
+                    packet_grade("Grade: measured\n\n" + text, "measured")
+        with self.assertRaises(ValueError):
+            packet_grade("Grade: measured `<pre>\nfoo`", "measured")
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            packet_grade("Grade: measured\nExample `a\n\nGrade: open\nb`", "measured")
+
     def test_visible_suffix_is_part_of_grade(self):
         from atlas_gate import packet_grade
         for suffix in ("<code>never measured</code>", "`never measured`", "<pre>open</pre>"):
