@@ -18,6 +18,52 @@ PLACEHOLDER = re.compile(
 )
 
 
+def packet_grade(readme, expected):
+    """Strict field for registered packets. Leave legacy multi-claim prose to its own rule."""
+    values = []
+    fence = None
+    hidden_until = None
+    for line in readme.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence[0] + "{%d,}" % len(fence) + r"[ \t]*", line):
+                fence = None
+            continue
+        # Keep the visible part of a field preceding an inline comment.
+        visible = ""
+        while line:
+            if hidden_until:
+                end = line.lower().find(hidden_until)
+                if end < 0:
+                    break
+                line = line[end + len(hidden_until):]
+                hidden_until = None
+                continue
+            tag = re.search(r"<!--|<(pre|code|script|style|textarea)\b[^>]*>", line, re.I)
+            if not tag:
+                visible += line
+                break
+            visible += line[:tag.start()]
+            hidden_until = f"</{tag[1].lower()}>" if tag[1] else "-->"
+            line = line[tag.end():]
+        line = visible
+        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            fence = marker[1]
+            continue
+        # Only a top-level declaration counts, never indented code or a quoted example.
+        field = re.fullmatch(r" {0,3}(?:#{1,6}[ \t]+)?(?:\*\*)?grade(?:\*\*)?[ \t]*:"
+                             r"(?:\*\*)?[ \t]*(.*?)[ \t]*", line, re.I)
+        if field:
+            values.append(field[1].removeprefix("**").removesuffix("**"))
+    if len(values) != 1:
+        raise ValueError(f"README.md must carry exactly one 'Grade:' declaration, found {len(values)}")
+    if values[0] not in GRADES:
+        raise ValueError(f"README.md Grade {values[0]!r} is not one of " + ", ".join(GRADES))
+    if values[0] != expected:
+        raise ValueError(f"README.md Grade {values[0]!r} contradicts atlas.json grade {expected!r}")
+    return values[0]
+
+
 def _object(pairs):
     result = {}
     for key, value in pairs:
