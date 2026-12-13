@@ -202,3 +202,7 @@ UPG-FEEDBACK ['evidence_status', 'sources', 'verification_scope']
 predictive-boundary-record ['assumptions', 'credit', 'evidence_status', 'failure_mode', 'next_step', 'sources', 'statement', 'verification_scope']
 ```
 </details>
+
+### 13 December 2026 · Section reference correction
+
+The card comparison on line 61 belongs to **§4, Layer C**, and the summary is in **§7**. The earlier correction heading and the table pointer in §1 refer to §3 in error. Section 3 covers the September card edition. The counts and the comparison script above are unchanged.
