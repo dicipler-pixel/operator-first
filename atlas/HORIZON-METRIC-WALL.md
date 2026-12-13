@@ -24,7 +24,7 @@ Integrated suite evidence in tools/compound-eye/runs/universal_verification.json
 
 ## Credit
 
-Jeromie N. Beasley project materials and cited sources; integration preserves original attribution.
+Jeromie Beasley project materials and cited sources; integration preserves original attribution.
 
 ## Next step
 
