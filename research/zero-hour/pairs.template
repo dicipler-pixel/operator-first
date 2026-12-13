@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero Hour · Who left together?</title>
+<style>
+:root{--ink:#192f40;--red:#af431a;--green:#006d68;--faint:#c3cec9;--paper:#f9f7ef}
+*{box-sizing:border-box}body{margin:auto;padding:32px 5%;max-width:1080px;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif}h1,h2,p{margin:0 0 12px}h1,h2{font:normal clamp(32px,5vw,55px)/1.1 Georgia,serif}h2{font-size:27px}.eyebrow{color:var(--green);letter-spacing:.15em;font-size:12px;font-weight:bold}.row,.toolbar{display:flex;gap:20px;flex-wrap:wrap;align-items:center}.toolbar{border-block:1px solid var(--faint);padding:15px 0;margin:22px 0}.stretch{flex:1;min-width:165px}select,button{font:inherit;color:var(--ink);background:#fffdf7;border:1px solid #91a5a7;border-radius:5px;padding:6px;cursor:pointer}input{accent-color:var(--green);display:block;width:100%;margin:9px 0}.three{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.numbers{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;margin:15px 0}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--faint)}td:first-child,th:first-child{text-align:left}#score{font:normal 42px Georgia;color:var(--red)}a{color:var(--green)}.fine,footer{font-size:14px}footer{border-top:1px solid var(--faint);padding-top:14px;margin-top:28px}#strip{height:77px;display:flex;align-items:end;gap:1px;border-bottom:1px solid var(--faint);margin:12px 0}#strip button{border:none;padding:0;flex:1;background:var(--green);border-radius:1px}#strip button[aria-pressed=true]{background:var(--red);outline:2px solid var(--red)}#strip button:focus-visible{outline:3px solid var(--ink)}.viz{width:100%;height:auto}
+@media(max-width:750px){.three{grid-template-columns:1fr;gap:10px}body{padding-top:18px}.toolbar{gap:12px}.row{gap:9px}}
+</style></head><body>
+<div class="eyebrow">ZERO HOUR &nbsp; / &nbsp; FOUR DETECTORS</div>
+<h1>Who left together?</h1>
+<p>Force every detector to appear equally often. How different must the two pair records remain? Start with DD at 3.60 mm. Lower the common count to 6,421 and watch the gap disappear.</p>
+<div class="toolbar numbers">
+<label>Basis <select id="basis"></select></label>
+<label class="stretch">Stage <b id="mm"></b><input id="pos" type="range" min="0" max="98" value="48"></label>
+<label class="stretch">Count K &nbsp; <b id="num"></b><input id="k" type="range" min="1" max="6854" value="6854"></label>
+<label>Plus labels <select id="mode"><option value="either">Closest of either</option><option value="fixed">Keep labels</option><option value="swapped">Swap 3 and 4</option></select></label>
+</div>
+<section class="three">
+<div><h2>Closest allowed books</h2><p id="state" class="fine"></p><div id="graphic"></div>
+<p class="fine">Each line joins a pair. Width shows its retained count. The two left detectors are one output and the two right detectors are the other.</p></div>
+<div><div class="eyebrow">MINIMUM PAIR DISTANCE</div><div class="numbers" id="score"></div><p id="why"></p>
+<table class="numbers"><thead><tr><th>Pairs</th><th>Minus</th><th>Plus</th></tr></thead><tbody id="table"></tbody></table>
+<p class="fine">Each number in the first three rows applies to both listed edges. The final row sums four crossing edges. The example keeps that sum equal whenever possible.</p></div>
+</section>
+<div class="row"><button id="reset">DD · 3.60 mm</button><button id="low">K = 6,421</button><button id="da">DA · 3.66 mm, fixed</button></div>
+<h2 style="margin-top:26px">All 99 rows of this basis</h2><div id="strip"></div>
+<p class="fine" id="stats"></p>
+<details><summary>Original pair bins and what was allowed</summary><div id="original"></div><p>Only deletions are permitted. Every retained vertex has incidence K. Opposite edges must then agree. For each of three opposite pairs keep the smaller capacity. Sum the smaller capacities shared by the two records. If that total falls short of K, divide the shortage by K to get the minimum total variation. Relabeling is a hypothetical control. Raw bins can overlap and do not identify distinct events.</p></details>
+<footer>Jeromie Beasley · A derived comparison of <a href="https://doi.org/10.5281/zenodo.18833943">Faleo et al. detector records</a>, CC BY 4.0. The two preparations were acquired separately. The balanced books are mathematical examples. This is an exploratory comparison.</footer>
+<script>
+const data=__BINS__;
+const cap=e=>[0,1,2].map(i=>Math.min(e[i],e[5-i]));
+function solve(row,k,mode){
+ const [mm,x,y]=row,p=cap(x),q=cap(y);
+ const common=z=>z.map((v,i)=>Math.min(v,p[i]));
+ const total=z=>z.reduce((a,b)=>a+b,0);
+ const alt=[q[0],q[2],q[1]];
+ const swap=mode==='swapped'||(mode==='either'&&total(common(alt))>total(common(q)));
+ const t=swap?alt:q;
+ const d=Math.max(0,k-total(common(t)));
+ const a=Math.min(k,p[0],t[0]);
+ const r=k-a,lo=Math.max(0,r-p[2]),hi=Math.min(p[1],r);
+ const l=Math.max(0,r-t[2]),h=Math.min(t[1],r);
+ const b=Math.max(lo,Math.min(l,hi)),f=Math.max(l,Math.min(b,h));
+ const cross=Math.max(0,r-p[1]-p[2],r-t[1]-t[2]);
+ let u=[a,b,r-b],v=[a,f,r-f];
+ if(cross>0){
+   const base=common(t);
+   const fill=z=>{let rem=d;return base.map((n,i)=>{let extra=Math.min(z[i]-n,rem);rem-=extra;return n+extra})};
+   u=fill(p);v=fill(t);
+ }
+ return {u,v,d,cross,swap,p,t};
+}
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+function draw(v,k,name){
+ const pts=[[30,36],[30,153],[168,36],[168,153]];
+ const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+ const lines=edges.map(([i,j],h)=>{const a=pts[i],b=pts[j],n=v[Math.min(h,5-h)];
+ return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(i===0&&j===1||i===2?'#415972':h===1||h===4?'#00746c':'#be5429')+'" stroke-width="'+(n?1+16*n/k:0)+'"/>'}).join('');
+ const nodes=pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="15" fill="#192f40"/><text fill="white" x="'+x+'" y="'+(y+5)+'">'+(i+1)+'</text>').join('');
+ return '<g text-anchor="middle" transform="translate('+(name==='Minus'?0:204)+',0)">'+lines+nodes+'<text x="99" y="193" fill="#192f40">'+name+'</text></g>';
+}
+function refresh(){
+ const basis=el('basis').value,rows=data[basis],i=+el('pos').value,k=+el('k').value,mode=el('mode').value;
+ const row=rows[i],{u,v,d,cross,swap}=solve(row,k,mode);
+ el('mm').textContent=row[0].toFixed(2)+' mm';el('num').textContent=fmt(k);
+ el('score').textContent=fmt(d)+' / '+fmt(k)+' · '+(100*d/k).toFixed(2)+'%';
+ el('state').textContent='Row '+i+' · '+(swap?'Plus labels 3 and 4 exchanged':'Original detector labels');
+ el('why').textContent=cross?'Even the pooled cross count must differ.':d?'The cross counts can agree. The partners must differ.':'Both retained books can be identical.';
+ el('graphic').innerHTML='<svg class="viz" viewBox="0 0 405 206" aria-hidden="true">'+draw(u,k,'Minus')+draw(v,k,'Plus')+'</svg>';
+ el('table').innerHTML=['12 and 34','13 and 24','14 and 23','Cross total'].map((s,j)=>'<tr><td>'+s+'</td><td>'+fmt(j<3?u[j]:2*(k-u[0]))+'</td><td>'+fmt(j<3?v[j]:2*(k-v[0]))+'</td></tr>').join('');
+ el('original').textContent='Order 12, 13, 14, 23, 24, 34 before edits. Minus '+row[1].join(' · ')+'. Plus '+row[2].join(' · ')+'.';
+ const vals=rows.map(r=>solve(r,k,mode).d);
+ const strip=el('strip');
+ if(!strip.childElementCount)rows.forEach((r,j)=>{const button=document.createElement('button');button.onclick=()=>{el('pos').value=j;refresh()};strip.appendChild(button)});
+ vals.forEach((n,j)=>{const btn=strip.children[j];btn.style.height=(4+68*n/k)+'px';btn.title=rows[j][0].toFixed(2)+' mm, '+n+' / '+k;btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed',j===i)});
+ el('stats').textContent=vals.filter(n=>n>0).length+' of 99 rows force different pair books. Each bar is one recorded position in row order. The baseline marks zero. Select any bar to inspect it.';
+}
+el('basis').innerHTML=Object.keys(data).map(b=>'<option>'+b+'</option>').join('');
+function set(b,i,k,m){el('basis').value=b;el('pos').value=i;el('k').value=k;el('mode').value=m;refresh()}
+el('reset').onclick=()=>set('DD',48,6854,'either');
+el('low').onclick=()=>set('DD',48,6421,'either');
+el('da').onclick=()=>set('DA',51,6854,'fixed');
+for(const id of ['basis','pos','k','mode'])el(id).oninput=refresh;
+set('DD',48,6854,'either');
+</script></body></html>

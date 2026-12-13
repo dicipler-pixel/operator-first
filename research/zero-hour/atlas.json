@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "zero-hour-pair-overlap-20261213",
+  "origin": "L4 Census, six pair-bin capacities per detector setting",
+  "destination": "L5 Memory, partner identity after balancing and pooling",
+  "operator": "Delete counts to equal detector incidence K and minimize total variation between retained books.",
+  "preserved": "Exact counts at all four vertices and the declared choice of output partition",
+  "lost": "Identities of partners when cross-output pairs are pooled, and sometimes more when one output can be relabeled",
+  "conditions": "Nonnegative integer pair tables on four labeled vertices. Within each retained table the incidences are all K. No reconstruction of events.",
+  "failure": "At K=6854 only 11 of 594 pairs stay separated under either labeling. At K=1000 all pairs can coincide.",
+  "evidence": "Run python3 replay.py and compare stdout with replay.out. Run python3 control.py and compare with control.out. The separate labels.py and independent.py checks are documented in the README.",
+  "grade": "exhaustively replayed",
+  "references": [
+    "Faleo et al., 2026, Optica Quantum, DOI 10.1364/OPTICAQ.596943, Zenodo 18833943",
+    "Beasley, LightBridges.FourDoors, commit 0963516dae4b882cdfb3f3ddbd55380a7faa35ba",
+    "Beasley, Zero Hour optical replay, commit a4c7a2b90c9d2557447c2a53887a0aade22719e4"
+  ],
+  "novelty": "Follow-up finite comparison of the full paired record against a pooled count, with a relabeling control. No priority claim.",
+  "next_question": "Does a separately acquired scan preselected at DD and 3.60 mm preserve this strict gap under calibration controls?",
+  "replay": "replay.py",
+  "control": "control.py",
+  "receipt": "replay.out"
+}
