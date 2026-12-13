@@ -19,3 +19,7 @@ The workflow tests candidate code in an unprivileged pull request job. Its initi
 Before requiring this check, replay open PRs on their actual bases, resolve the findings, turn advisory failures into nonzero exits, and verify a known pass and rejection after installation. Keep evidence by commit. Any changed file invalidates a digest-specific review. No broad folder exceptions.
 
 See [checker instructions](Checker.md) and the [workflow](../../.github/workflows/samwise-license.yml).
+
+## Pre-installation evidence
+
+The [42-PR sweep](Sweep.md) and [replay output](Sweep-replay.txt) record the work queued before this pilot. The strict checker also flags this pilot itself for rights review. Never use the bootstrap test result to waive that review.
