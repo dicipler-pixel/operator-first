@@ -22,7 +22,7 @@ import subprocess
 import sys
 import tempfile
 
-from atlas_gate import packet_grade, validate, _object
+from atlas_gate import canonical_id, packet_grade, validate, _object
 
 MIGRATIONS = "tools/checks/atlas/migrations.json"
 
@@ -64,8 +64,10 @@ def registered_ids(ref, roots, changed_folders):
         if kind != b"blob" or mode not in (b"100644", b"100755"):
             raise ValueError(f"{path}: expected a tracked regular record at base")
         record = json.loads(git("cat-file", "blob", oid.decode()), object_pairs_hook=_object)
-        if not isinstance(record, dict) or not isinstance(record.get("id"), str):
+        if not isinstance(record, dict) or not canonical_id(record.get("id")):
             raise ValueError(f"{path}: cannot determine the registered id at base")
+        if record["id"] in result:
+            raise ValueError(f"{path}: duplicate id at base")
         result[record["id"]] = str(path.parent)
     return result
 

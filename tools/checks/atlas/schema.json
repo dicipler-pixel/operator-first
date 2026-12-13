@@ -18,7 +18,7 @@
   },
   "properties": {
     "schema_version": {"type": "integer", "const": 1},
-    "id": {"$ref": "#/$defs/text"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\\s\\S])"},
     "origin": {"$ref": "#/$defs/text"},
     "destination": {"$ref": "#/$defs/text"},
     "operator": {"$ref": "#/$defs/text"},

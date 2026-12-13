@@ -18,6 +18,15 @@ PLACEHOLDER = re.compile(
 )
 
 
+# End assertion also rejects a final newline in JSON Schema implementations
+# where "$" alone can match just before it.
+ID_PATTERN = r"^[a-z0-9]+(?:[._-][a-z0-9]+)*(?![\s\S])"
+
+
+def canonical_id(value):
+    return isinstance(value, str) and bool(re.fullmatch(ID_PATTERN, value))
+
+
 def packet_grade(readme, expected):
     """Strict field for registered packets. Leave legacy multi-claim prose to its own rule."""
     values = []
@@ -28,6 +37,13 @@ def packet_grade(readme, expected):
             if re.fullmatch(r" {0,3}" + fence[0] + "{%d,}" % len(fence) + r"[ \t]*", line):
                 fence = None
             continue
+        if not hidden_until:
+            marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
+            if marker:
+                fence = marker[1]
+                continue
+            if line.startswith(("    ", "\t", ">")):
+                continue
         # Keep the visible part of a field preceding an inline comment.
         visible = ""
         while line:
@@ -38,18 +54,26 @@ def packet_grade(readme, expected):
                 line = line[end + len(hidden_until):]
                 hidden_until = None
                 continue
-            tag = re.search(r"<!--|<(pre|code|script|style|textarea)\b[^>]*>", line, re.I)
+            tag = re.search(r"`+|<!--|<(pre|code|script|style|textarea)\b[^>]*>", line, re.I)
             if not tag:
                 visible += line
                 break
             visible += line[:tag.start()]
+            if tag[0].startswith("`"):
+                # Only an equal-length run closes a Markdown code span. Keep
+                # its text visible, but never interpret example tags in it.
+                end = re.search(r"(?<!`)" + tag[0] + r"(?!`)", line[tag.end():])
+                stop = tag.end() + (end.end() if end else 0)
+                visible += line[tag.start():stop]
+                line = line[stop:]
+                continue
+            if tag[1] and tag[1].lower() in ("pre", "code", "textarea"):
+                # The rendered content is visible. Retain a marker so a
+                # qualifier after a declaration cannot silently disappear.
+                visible += tag[0]
             hidden_until = f"</{tag[1].lower()}>" if tag[1] else "-->"
             line = line[tag.end():]
         line = visible
-        marker = re.match(r" {0,3}(`{3,}|~{3,})", line)
-        if marker:
-            fence = marker[1]
-            continue
         # Only a top-level declaration counts, never indented code or a quoted example.
         field = re.fullmatch(r" {0,3}(?:#{1,6}[ \t]+)?(?:\*\*)?grade(?:\*\*)?[ \t]*:"
                              r"(?:\*\*)?[ \t]*(.*?)[ \t]*", line, re.I)
@@ -116,6 +140,8 @@ def validate(path):
     for key in TEXT:
         if not _text(data.get(key)):
             errors.append(f"{key}: missing text or placeholder")
+    if not canonical_id(data.get("id")):
+        errors.append("id: use lowercase ASCII letters and digits separated by single dots, underscores or hyphens")
     if data.get("grade") not in GRADES:
         errors.append("grade must be one of " + ", ".join(GRADES))
     refs = data.get("references")

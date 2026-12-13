@@ -87,6 +87,23 @@ class Grade(unittest.TestCase):
         self.r = Repo()
         self.addCleanup(self.r.tmp.cleanup)
 
+    def test_literal_openers_do_not_hide_a_grade(self):
+        from atlas_gate import packet_grade
+        for example in ("example `<!--`", "example `<pre>`", "example ``<code>``",
+                        "example ``a ` <!--``", "    <!--", "> <pre>", "~~~ <!--\n~~~"):
+            with self.subTest(example=example):
+                text = example + "\nGrade: measured"
+                self.assertEqual(packet_grade(text, "measured"), "measured")
+                with self.assertRaisesRegex(ValueError, "found 2"):
+                    packet_grade("Grade: open\n" + text, "measured")
+
+    def test_visible_suffix_is_part_of_grade(self):
+        from atlas_gate import packet_grade
+        for suffix in ("<code>never measured</code>", "`never measured`", "<pre>open</pre>"):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                packet_grade("Grade: measured " + suffix, "measured")
+        self.assertEqual(packet_grade("Grade: measured <!-- note -->", "measured"), "measured")
+
     def test_single_exact_grade_passes(self):
         self.r.packet(); self.r.commit()
         code, out = self.r.run()
@@ -157,6 +174,30 @@ class Identity(unittest.TestCase):
     def setUp(self):
         self.r = Repo()
         self.addCleanup(self.r.tmp.cleanup)
+
+    def test_identifier_contract(self):
+        import re
+        from atlas_gate import canonical_id
+        schema = json.loads(SCRIPT.with_name("schema.json").read_text())
+        pattern = schema["properties"]["id"]["pattern"]
+        for value in ("policy-v1", "erdos30.openmath.l62.pruning-correction", "a_b"):
+            self.assertTrue(canonical_id(value))
+            self.assertIsNotNone(re.search(pattern, value))
+        for value in ("policy-v1 ", "policy-v1\n", " policy-v1", "policy-\u200bv1",
+                      "policy v1", "policy--v1", "Policy-v1", "policy-v1.", "pölicy"):
+            with self.subTest(value=value):
+                self.assertFalse(canonical_id(value))
+                self.assertIsNone(re.search(pattern, value))
+
+    def test_ambiguous_ids_rejected_before_comparison(self):
+        self.r.packet("a")
+        self.r.commit("registered")
+        for value in ("policy-v1 ", "policy-v1\n"):
+            self.r.packet("b", record=dict(RECORD, id=value))
+            self.r.commit()
+            code, output = self.r.run("registered")
+            self.assertEqual(code, 1, output)
+            self.assertIn("id: use lowercase", output)
 
     def test_two_packets_with_one_id_fail(self):
         self.r.packet("a", record=dict(RECORD, id="same"))

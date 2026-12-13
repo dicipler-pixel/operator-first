@@ -50,9 +50,14 @@ Expected stdout is `8 4` and a newline. The test does not count points on the cu
   fail. Write `Grade: measured` on its own line outside examples. Fenced code, indented code,
   block quotes and HTML comments cannot declare the grade. The shared function
   `atlas_gate.packet_grade(readme, expected)` returns the matching label or raises `ValueError`.
+  A literal HTML opener inside a backtick span cannot hide later declarations.
+  Visible inline qualifiers (including HTML code) invalidate a bare grade.
   Only call it for registered packets. Legacy multi-claim paragraphs have their own review rule.
 - **Identity.** Every changed packet needs an `id` distinct from other changed packets and from
   unchanged registrations at the trusted base, including the other Operator First root.
+  Use lowercase ASCII letters and digits with single dots, hyphens or underscores
+  between groups. Do not trim or fold identifiers. Preserve previous spellings as
+  documented aliases when migrating to a canonical identifier.
   A folder may keep its own ID. Removing its registration fails even with a migration entry.
 - **Legacy folders.** A folder that exists at the base without an `atlas.json` is *legacy*.
   - **Upgrading it is the normal path.** Adding `atlas.json` (with its replay, receipt and control) puts the
