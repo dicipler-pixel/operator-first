@@ -118,3 +118,87 @@ Recorded wins traceable to an Atlas card: ac/sac-03060 ties at 28/30 on 28 Septe
 | PR #21 Lean kernels | CI success at head (source-reported); not recompiled here; not yet LC-tagged |
 | Catalog validator | Was failing; repaired; PASS |
 | `main` CI at head `5d065097` | Failed in 3 seconds on 17 September (runner-level failure, no steps recorded); the last green `main` run is `34757737439` at `977b8e59` |
+
+## 13 December 2026 correction to §3 and §7
+
+The sentence on line 61 and the “Repo Atlas versions” row in §7 overstate how many card records are identical. Both original entries remain above for provenance. The revised counts below distinguish card IDs, parsed JSON equality, and equality of the original UTF-8 bytes from the opening brace through the closing brace of each card.
+
+| Editions compared | IDs in every edition | Equal JSON records | Byte-identical records |
+|---|---:|---:|---:|
+| 15, 18, 20 and 21 | 15 | 12 | 11 |
+| 18 and 21 | 18 | 18 | 13 |
+
+Across the four editions, the `sources` field differs for DIO-SEARCH-LIMITS, DIO-SECTION-INTEGRAL and DIO-TRACE-BOUNDARY. A formatting difference can change a byte comparison while leaving every JSON value unchanged. Neither count measures the validity of the underlying results. This comparison concerns the reusable-results register only.
+
+Checked `atlas/cards.json` at these commits.
+
+- 15 cards · `21348c9e32e920d68e943abf4591c4f70d5e8194`
+- 18 cards · `5d06509713bb9348b4b63f9fe5877f3945537bcb`
+- 20 cards · `67b638d6a4b238653c0cdf505461724eb460e717`
+- 21 cards · `7e9f1ddc85d3eada5c449069bd2a3893655432f0`
+
+The later 29-card proposal at `b025bb9cfa3656cfdce3f3e102ec050349a97831` is a separate comparison. Of its 21 IDs shared with the 21-card edition, 18 records have equal JSON content and 12 have identical object bytes.
+
+<details><summary>Replay and receipt</summary>
+
+Fetch the listed commits in a clone of Operator First, including the heads of PRs 13, 16, 25 and 71. Run the following Python 3 script in the clone.
+
+```python
+# SCRIPT: compare_71.py
+"""Run from an Operator First checkout with pull refs 13 and 25 available."""
+import hashlib,json,re,subprocess
+revisions = ["21348c9e32e920d68e943abf4591c4f70d5e8194",
+             "5d06509713bb9348b4b63f9fe5877f3945537bcb",
+             "67b638d6a4b238653c0cdf505461724eb460e717",
+             "7e9f1ddc85d3eada5c449069bd2a3893655432f0",
+             "b025bb9cfa3656cfdce3f3e102ec050349a97831"]
+def extract(rev):
+    raw=subprocess.check_output(['git','show',rev+':atlas/cards.json'])
+    data=raw.decode()
+    dec=json.JSONDecoder()
+    offset=data.index('[')+1
+    cards={}
+    for row in json.loads(data):
+        start=re.compile(r'[\s,]*').match(data,offset).end()
+        obj,offset=dec.raw_decode(data,start)
+        if obj!=row or row['id'] in cards:raise ValueError(rev)
+        cards[row['id']]=(obj, data[start:offset].encode())
+    print(rev,len(cards),hashlib.sha256(raw).hexdigest())
+    return cards
+a,b,e,c,d=map(extract,revisions)
+def compare(*books):
+    shared=sorted(set.intersection(*(set(b) for b in books)))
+    same=sum(all(b[k][0]==books[0][k][0] for b in books) for k in shared)
+    raw=sum(all(b[k][1]==books[0][k][1] for b in books) for k in shared)
+    print([len(b) for b in books],'shared IDs',len(shared),'same JSON',same,'same bytes',raw)
+    for k in shared:
+        if any(b[k][0]!=books[0][k][0] for b in books):
+            keys=set.union(*(set(b[k][0]) for b in books))
+            print(k,sorted(f for f in keys if any(b[k][0].get(f)!=books[0][k][0].get(f) for b in books)))
+compare(a,b,c)
+compare(a,b,e,c)
+compare(b,c)
+compare(c,d)
+```
+
+```text
+21348c9e32e920d68e943abf4591c4f70d5e8194 15 6c3e800c98eaa4fcce73c41c7d8d76a8081ff743854ecff459c57b49f08badb6
+5d06509713bb9348b4b63f9fe5877f3945537bcb 18 ae51301ce823dcd71fe06568527d5625ae1406f8b77a00640a0c9771fa769803
+67b638d6a4b238653c0cdf505461724eb460e717 20 511d736c2bb754523523d0be843b5a46feb5eb240af50e755f11c0311f8ecf53
+7e9f1ddc85d3eada5c449069bd2a3893655432f0 21 16496184462a638be164e91d6d62df22c864feea9b0b1f6dc876243be9a8b9c3
+b025bb9cfa3656cfdce3f3e102ec050349a97831 29 93b64108a77ed11355a2b234dd757174602f97a0fe39e8bebb4f7e7fb1ef9f5b
+[15, 18, 21] shared IDs 15 same JSON 12 same bytes 11
+DIO-SEARCH-LIMITS ['sources']
+DIO-SECTION-INTEGRAL ['sources']
+DIO-TRACE-BOUNDARY ['sources']
+[15, 18, 20, 21] shared IDs 15 same JSON 12 same bytes 11
+DIO-SEARCH-LIMITS ['sources']
+DIO-SECTION-INTEGRAL ['sources']
+DIO-TRACE-BOUNDARY ['sources']
+[18, 21] shared IDs 18 same JSON 18 same bytes 13
+[21, 29] shared IDs 21 same JSON 18 same bytes 12
+DIO-SECTION-INTEGRAL ['evidence_status', 'sources', 'verification_scope']
+UPG-FEEDBACK ['evidence_status', 'sources', 'verification_scope']
+predictive-boundary-record ['assumptions', 'credit', 'evidence_status', 'failure_mode', 'next_step', 'sources', 'statement', 'verification_scope']
+```
+</details>
