@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-import check_rule29 as gate
+import check_rule33 as gate
 
 
 def code(body="print(42)"):
@@ -15,7 +15,7 @@ def code(body="print(42)"):
             "# SPDX-License-Identifier: MIT\n" + body + "\n")
 
 
-class Rule29(unittest.TestCase):
+class Rule33(unittest.TestCase):
     def setUp(self):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)

@@ -1,4 +1,4 @@
-# Samwise Rule 29 · License before publication
+# Samwise Rule 33 · License before publication
 
 This is a portable audit tool. It cannot grant rights, determine authorship or invalidate previous terms. A failing repository may already have a valid but different policy. Keep its licenses intact while reviewing the differences.
 
@@ -7,9 +7,9 @@ This is a portable audit tool. It cannot grant rights, determine authorship or i
 Use Python 3.9 or newer and Git 2.31 or newer. The checker reads committed trees with Git. It does not execute code from those trees, stage files, or perform a checkout. Use a complete clone with the commits and blobs available. A partial Git clone can fetch objects while reading them.
 
 ```sh
-python3 -B test_rule29.py -v
-python3 check_rule29.py --repo /path/to/operator-first --head ba30c5fe53b7fd15857e50097250b40a381b5e07
-python3 check_rule29.py --repo /path/to/candidate --base "$BASE_SHA" --head "$HEAD_SHA" > rule29.json
+python3 -B test_rule33.py -v
+python3 check_rule33.py --repo /path/to/operator-first --head ba30c5fe53b7fd15857e50097250b40a381b5e07
+python3 check_rule33.py --repo /path/to/candidate --base "$BASE_SHA" --head "$HEAD_SHA" > rule33.json
 ```
 
 Capture the exit status of the last command before doing anything else. Exit 0 means the specified checks passed, 1 means review required and 2 means the checker could not complete. Treat every nonzero status as blocked. The JSON identifies the actual commit hashes, policy source, observed SHA-256 digests, scope and the errors by path. Never infer a pass from an empty, stale or partial receipt.

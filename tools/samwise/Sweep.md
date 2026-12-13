@@ -1,4 +1,4 @@
-# Samwise Rule 29 trial on Operator First
+# Samwise Rule 33 trial on Operator First
 13 December 2026 · Read-only run · Pre-installation snapshot
 
 **Leave strict enforcement off.** The five repository records on [main](https://github.com/dicipler-pixel/operator-first/tree/ba30c5fe53b7fd15857e50097250b40a381b5e07) passed the metadata check. The 42 open pull request heads before #74 were checked and all 42 would be blocked. The automated checks examined license evidence only. These 42 PRs predate the draft. These results measure migration work, not legal violations or the quality of the mathematics.
@@ -24,16 +24,16 @@ Across all targets the 37 clean combinations flagged 954 non-package paths. The 
 
 [Open Operator First PRs](https://github.com/dicipler-pixel/operator-first/pulls) were enumerated through GitHub. The [Sweep.csv](Sweep.csv) table gives each exact PR tip, target name, current target SHA, merge base, GitHub-reported base SHA, counts and source link. There were 16 PRs targeting main and 26 targeting other branches. All 42 heads matched their remote refs. In 20 cases the tip of the target branch had advanced beyond the shared ancestor. The GitHub base SHA matched the computed merge base in all cases. The no-rename file counts agreed with GitHub.
 
-Checker SHA-256 `9dc93e3e865f2a0d44089489159f368066ba8264b9f318023001e2ef54315ecd`. Reproduce each tested row from a separate trusted copy of the checker with the relevant Git objects available in the clone. Replace the shell variables below with that row's values. The comparison uses the PR's own delta and full metadata at its tip. The second trial is reported separately in the dry_merge, dry_metadata and dry_other CSV columns.
+Checker SHA-256 `a2a85a8f37102d9f5f2143b57145c14b064598e75239fd8d5ecaf57d28e58fd5`. Reproduce each tested row from a separate trusted copy of the checker with the relevant Git objects available in the clone. Replace the shell variables below with that row's values. The comparison uses the PR's own delta and full metadata at its tip. The second trial is reported separately in the dry_merge, dry_metadata and dry_other CSV columns.
 
 ```sh
 common=$(git -C "$repo" merge-base "$target" "$head_sha")
 git -C "$repo" diff --name-status --no-renames "$common" "$head_sha"
-python3 check_rule29.py --repo "$repo" --head "$head_sha" --base "$common"
+python3 check_rule33.py --repo "$repo" --head "$head_sha" --base "$common"
 # Optional second trial. Stop on a merge conflict. Use an isolated clone with local git identity configured.
 tree=$(git -C "$repo" merge-tree --write-tree --no-messages "$target" "$head_sha") || exit 1
-candidate=$(git -C "$repo" commit-tree "$tree" -p "$target" -p "$head_sha" -m "Rule 29 dry run") || exit 1
-python3 check_rule29.py --repo "$repo" --head "$candidate" --base "$target"
+candidate=$(git -C "$repo" commit-tree "$tree" -p "$target" -p "$head_sha" -m "Rule 33 dry run") || exit 1
+python3 check_rule33.py --repo "$repo" --head "$candidate" --base "$target"
 ```
 
 ## Portable replay of the frozen list

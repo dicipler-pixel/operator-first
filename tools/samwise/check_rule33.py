@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Samwise Rule 29. Inspect committed Git objects from a trusted checkout."""
+"""Samwise Rule 33. Inspect committed Git objects from a trusted checkout."""
 import argparse
 import hashlib
 import json

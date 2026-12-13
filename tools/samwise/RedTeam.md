@@ -1,4 +1,4 @@
-# Rule 29 independent checks
+# Rule 33 independent checks
 
 13 December 2026 · All 24 decisions matched the expected result. Four positive controls passed. Twenty policy violations or ambiguous cases were rejected.
 
@@ -9,17 +9,17 @@ The initial 17 cases revealed five false accepts. A file containing only headers
 Use a trusted Operator First Git checkout containing [ba30c5fe](https://github.com/dicipler-pixel/operator-first/commit/ba30c5fe53b7fd15857e50097250b40a381b5e07). Beside the checker run the following on Linux with Git and Python 3.
 
 ~~~sh
-python3 redteam29.py /path/to/operator-first > actual.out
-cmp actual.out redteam29.out
+python3 redteam33.py /path/to/operator-first > actual.out
+cmp actual.out redteam33.out
 ~~~
 
 The script reads only the five public policy records from the reference commit. It creates temporary Git commits and invokes the checker with a base and a head. Each expected rejection must return exit code 1. It never publishes changes. A successful check cannot establish authorship, detect every natural-language restriction or verify rights in a source by itself. The example review URL is a synthetic fixture.
 
 | File | SHA-256 |
 |---|---|
-| `redteam29.py` | `82ced5c33db2ddbde6f54f4e3783372285a8e18ec3ac69ccf695296eedf28edc` |
-| `redteam29.out` | `7ffeec83ff46b511b0668ecda5731f01d1623d630942aaa860b547bbd6c810e2` |
-| `check_rule29.py` | `9dc93e3e865f2a0d44089489159f368066ba8264b9f318023001e2ef54315ecd` |
+| `redteam33.py` | `30f041d555f32738b5e48c484de4c7ee284d363cd379e9b12a3f1097f5c43b45` |
+| `redteam33.out` | `7ffeec83ff46b511b0668ecda5731f01d1623d630942aaa860b547bbd6c810e2` |
+| `check_rule33.py` | `a2a85a8f37102d9f5f2143b57145c14b064598e75239fd8d5ecaf57d28e58fd5` |
 
 ## Full result
 

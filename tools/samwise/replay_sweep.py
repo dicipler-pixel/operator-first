@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
-CHECKER = HERE / "check_rule29.py"
+CHECKER = HERE / "check_rule33.py"
 META = {"LICENSE", "LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.md", "README.md", "CITATION.cff"}
 ENV = dict(os.environ, GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0",
            GIT_AUTHOR_NAME="Temporary comparison", GIT_COMMITTER_NAME="Temporary comparison",
@@ -28,7 +28,7 @@ def check(repo, head, base):
     p = subprocess.run([sys.executable, str(CHECKER), "--repo", repo, "--head", head, "--base", base],
                        env=ENV, text=True, capture_output=True)
     if p.returncode not in (0, 1):
-        raise RuntimeError("Rule 29 could not inspect the candidate")
+        raise RuntimeError("Rule 33 could not inspect the candidate")
     doc = json.loads(p.stdout)
     failures = {x for x, msg in doc["errors"]}
     if any("fatal:" in msg or "error:" in msg for x, msg in doc["errors"]):
@@ -37,7 +37,7 @@ def check(repo, head, base):
 
 
 def main(repo):
-    print("Rule 29", hashlib.sha256(CHECKER.read_bytes()).hexdigest())
+    print("Rule 33", hashlib.sha256(CHECKER.read_bytes()).hexdigest())
     with open(HERE / "Sweep.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     drift = 0
@@ -53,7 +53,7 @@ def main(repo):
             if tree is None:
                 dry = ("CONFLICT", 0, 0)
             else:
-                obj = git(repo, "commit-tree", tree, "-p", target, "-p", h, "-m", "Rule 29 dry run")
+                obj = git(repo, "commit-tree", tree, "-p", target, "-p", h, "-m", "Rule 33 dry run")
                 dry = check(repo, obj, target)
         expected = (r["status"], int(r["inherited_metadata"]) + int(r["changed_metadata"]),
                     int(r["nonmetadata_flagged"]))

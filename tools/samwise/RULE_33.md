@@ -1,4 +1,4 @@
-# Samwise Rule 29 — License before publication
+# Samwise Rule 33 — License before publication
 
 For every new public result, identify the rights holder, the source, the scope of reuse and the citation before release. Link the evidence from the result. Licensing does not certify the research.
 

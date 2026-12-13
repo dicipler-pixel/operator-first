@@ -1,7 +1,7 @@
-"""Synthetic Git commits for checking Rule 29. Run with the Operator First repository path."""
+"""Synthetic Git commits for checking Rule 33. Run with the Operator First repository path."""
 import hashlib,json,sys,subprocess,tempfile
 from pathlib import Path
-checker=Path(__file__).resolve().with_name("check_rule29.py")
+checker=Path(__file__).resolve().with_name("check_rule33.py")
 source=Path(sys.argv[1]).resolve()
 tip="ba30c5fe53b7fd15857e50097250b40a381b5e07"
 code=b"# SPDX-FileCopyrightText: Jeromie Beasley\n# SPDX-License-Identifier: MIT\nprint(1)\n"
