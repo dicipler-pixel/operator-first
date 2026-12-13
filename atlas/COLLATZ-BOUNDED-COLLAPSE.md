@@ -24,7 +24,7 @@ research/collatz/formal/CollatzBounded.lean at 82f1c4c03102a9dfee005314f4301a6d5
 
 ## Credit
 
-Jeromie N. Beasley; the Collatz map and native_decide range checking are standard.
+Jeromie Beasley; the Collatz map and native_decide range checking are standard.
 
 ## Next step
 

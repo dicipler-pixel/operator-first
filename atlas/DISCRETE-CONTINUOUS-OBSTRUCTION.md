@@ -24,7 +24,7 @@ research/mastery-equations/lean/DiscreteContinuousObstruction.lean at 5d06509713
 
 ## Credit
 
-Jeromie N. Beasley; the underlying topological fact is standard (locally constant functions on connected spaces).
+Jeromie Beasley; the underlying topological fact is standard (locally constant functions on connected spaces).
 
 ## Next step
 

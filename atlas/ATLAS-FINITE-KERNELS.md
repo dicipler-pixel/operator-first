@@ -24,7 +24,7 @@ proofs/atlas_formal/AtlasFormalCore.lean at f4e682ff428b5e941a3da7d2a1b211dc925b
 
 ## Credit
 
-Jeromie N. Beasley, Operator-First Atlas; standard finite linear algebra and polynomial identities are not claimed as new.
+Jeromie Beasley, Operator-First Atlas; standard finite linear algebra and polynomial identities are not claimed as new.
 
 ## Next step
 

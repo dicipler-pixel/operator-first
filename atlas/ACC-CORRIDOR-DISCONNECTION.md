@@ -24,7 +24,7 @@ claude/confident-fermi-09rd02 commits b8ec58b5, 452ead28, ec60f90e, 0eedd1fb, e5
 
 ## Credit
 
-Jeromie N. Beasley and the Mad Hatters ACC team; the reading was prompted by the Atlas card GRAPH-SUBGRAPH-CAPACITY.
+Jeromie Beasley and the Mad Hatters ACC team; the reading was prompted by the Atlas card GRAPH-SUBGRAPH-CAPACITY.
 
 ## Next step
 

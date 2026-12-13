@@ -11,7 +11,7 @@
       "failure_mode": "The English card captions are stronger than the kernels. B56 makes no disjointness claim. The generic n=2 versus n=1 exponent statement of B90, measurements, continuum statements and physical readings are not certified.",
       "evidence_status": "Lean source compiled on PR #21 with axiom audit, leanchecker and four mathematical false controls; GitHub Actions run 34684818137 succeeded at the pinned head. Not yet assigned an LC tag in the certificate registry.",
       "verification_scope": "proofs/atlas_formal/AtlasFormalCore.lean at f4e682ff428b5e941a3da7d2a1b211dc925bdbc6: 21 theorem declarations, 5 definitions. Source-reported CI; not recompiled during this audit.",
-      "credit": "Jeromie N. Beasley, Operator-First Atlas; standard finite linear algebra and polynomial identities are not claimed as new.",
+      "credit": "Jeromie Beasley, Operator-First Atlas; standard finite linear algebra and polynomial identities are not claimed as new.",
       "sources": [
         {"label": "AtlasFormalCore.lean (pinned PR #21)", "url": "https://github.com/dicipler-pixel/operator-first/blob/f4e682ff428b5e941a3da7d2a1b211dc925bdbc6/proofs/atlas_formal/AtlasFormalCore.lean", "pr": 21, "path": "proofs/atlas_formal/AtlasFormalCore.lean", "sha": "f4e682ff428b5e941a3da7d2a1b211dc925bdbc6"},
         {"label": "FORMALIZATION_MAP.md (pinned PR #21)", "url": "https://github.com/dicipler-pixel/operator-first/blob/f4e682ff428b5e941a3da7d2a1b211dc925bdbc6/proofs/atlas_formal/FORMALIZATION_MAP.md", "pr": 21, "path": "proofs/atlas_formal/FORMALIZATION_MAP.md", "sha": "f4e682ff428b5e941a3da7d2a1b211dc925bdbc6"},
@@ -29,7 +29,7 @@
       "failure_mode": "Does not prove the global Collatz conjecture, a global contraction theorem, exclusion of nontrivial cycles or exclusion of divergent trajectories. Finite range only.",
       "evidence_status": "Lean source merged to main (PR #40); dedicated Collatz workflow run 34724307086 and CI run 34724307093 succeeded at the merge commit. Registry tag CL-001 / LC-021.",
       "verification_scope": "research/collatz/formal/CollatzBounded.lean at 82f1c4c03102a9dfee005314f4301a6d52db5485 under Lean 4.33.0 / mathlib v4.33.0. Related finite results LC-020 (prefix barriers, PR #24), LC-024 (one-cylinder exceptional threshold, PR #57) and LC-026 (collapse cylinder law, PR #66) are separate certificates and are not summed here.",
-      "credit": "Jeromie N. Beasley; the Collatz map and native_decide range checking are standard.",
+      "credit": "Jeromie Beasley; the Collatz map and native_decide range checking are standard.",
       "sources": [
         {"label": "CollatzBounded.lean (merged main)", "url": "https://github.com/dicipler-pixel/operator-first/blob/82f1c4c03102a9dfee005314f4301a6d52db5485/research/collatz/formal/CollatzBounded.lean", "pr": 40, "path": "research/collatz/formal/CollatzBounded.lean", "sha": "82f1c4c03102a9dfee005314f4301a6d52db5485"},
         {"label": "Collatz bounded-collapse workflow run", "url": "https://github.com/dicipler-pixel/operator-first/actions/runs/34724307086"}
@@ -46,7 +46,7 @@
       "failure_mode": "Finite-model lower certificates only. No volume-uniform moderate-coupling gap, no four-dimensional continuum construction, no Clay Yang-Mills statement.",
       "evidence_status": "Lean: PR #54 run 34744360038 (spectral-floor transfer); LC-023 PR #56 at 37c08ade9bfd62f0efc4674d72fb49e287fc98fd (allocation floor, runs 34744922404 / 34744922445); LC-025 PR #60 at 3eb82d5f5dd50e4b7ba1493859e000f15cca3b86 (longest chain, runs 34780947094 / 34780947177); LC-018 PR #27 (PSD matrix bound).",
       "verification_scope": "research/yang_mills_2026_09_09/cross_theorem/lean/ modules named in the registry; PR #60's 56-declaration inventory includes inherited lineages and only its seven bridge theorems are new at LC-025. Numerical gap comparisons on PR #18 (for example 1.649349 to 2.109917 on the cube) are separate finite diagnostics.",
-      "credit": "Jeromie N. Beasley; Schur complement and interlacing inequalities are standard.",
+      "credit": "Jeromie Beasley; Schur complement and interlacing inequalities are standard.",
       "sources": [
         {"label": "NonuniformAllocationFloor.lean (pinned PR #56)", "url": "https://github.com/dicipler-pixel/operator-first/blob/37c08ade9bfd62f0efc4674d72fb49e287fc98fd/research/yang_mills_2026_09_09/cross_theorem/lean/NonuniformAllocationFloor.lean", "pr": 56, "path": "research/yang_mills_2026_09_09/cross_theorem/lean/NonuniformAllocationFloor.lean", "sha": "37c08ade9bfd62f0efc4674d72fb49e287fc98fd"},
         {"label": "LongestYangMillsChain.lean (pinned PR #60)", "url": "https://github.com/dicipler-pixel/operator-first/blob/3eb82d5f5dd50e4b7ba1493859e000f15cca3b86/research/yang_mills_2026_09_09/cross_theorem/lean/LongestYangMillsChain.lean", "pr": 60, "path": "research/yang_mills_2026_09_09/cross_theorem/lean/LongestYangMillsChain.lean", "sha": "3eb82d5f5dd50e4b7ba1493859e000f15cca3b86"}
@@ -62,7 +62,7 @@
       "failure_mode": "The co-location of mechanisms claimed by B36 is certified only for the explicit model; universality is not asserted.",
       "evidence_status": "Lean: LC-016, PR #26 at 8857c79744063ba3c8c1809508390c2811683334, run 34697778888.",
       "verification_scope": "OperatorFirst.FourBodyPSDWallBridge module on PR #26; axiom audit and kernel recheck per the registry contract.",
-      "credit": "Jeromie N. Beasley; standard PSD and Schur-complement algebra.",
+      "credit": "Jeromie Beasley; standard PSD and Schur-complement algebra.",
       "sources": [
         {"label": "PR #26 four-body PSD wall bridge", "url": "https://github.com/dicipler-pixel/operator-first/pull/26"},
         {"label": "Verification run", "url": "https://github.com/dicipler-pixel/operator-first/actions/runs/34697778888"}
@@ -79,7 +79,7 @@
       "failure_mode": "The historical physical interpretation of the crossing-number question is not asserted; the theorem says where a count may step, not that it does.",
       "evidence_status": "Lean source merged to main on 17 September 2026 by PR #65 (three theorems). The push-triggered main CI run 35248227416 failed at runner level after 3 seconds, so the certificate must be cited from PR #65's own workflow evidence, which was not inspected in this audit.",
       "verification_scope": "research/mastery-equations/lean/DiscreteContinuousObstruction.lean at 5d06509713bb9348b4b63f9fe5877f3945537bcb; dedicated workflow discrete-continuous-obstruction.yml.",
-      "credit": "Jeromie N. Beasley; the underlying topological fact is standard (locally constant functions on connected spaces).",
+      "credit": "Jeromie Beasley; the underlying topological fact is standard (locally constant functions on connected spaces).",
       "sources": [
         {"label": "DiscreteContinuousObstruction.lean (main)", "url": "https://github.com/dicipler-pixel/operator-first/blob/5d06509713bb9348b4b63f9fe5877f3945537bcb/research/mastery-equations/lean/DiscreteContinuousObstruction.lean", "pr": 65, "path": "research/mastery-equations/lean/DiscreteContinuousObstruction.lean", "sha": "5d06509713bb9348b4b63f9fe5877f3945537bcb"}
       ],
@@ -95,7 +95,7 @@
       "failure_mode": "Component size says nothing about whether the target is in that component, so a large corridor does not make a certificate likely. A cap proof excludes only paths inside the cap. The closed-set bottleneck method itself is not novel; the candidate contribution is the reproducible instance table on hard official rows.",
       "evidence_status": "Exact finite computation with the official verifier: six pairwise-disjoint components and twelve closed corridors on the complete length-39 profile (15 September 2026). A target-outside Lean barrier theorem exists on PR #69 (draft); its numerical rows are release-gate pending.",
       "verification_scope": "claude/confident-fermi-09rd02 commits b8ec58b5, 452ead28, ec60f90e, 0eedd1fb, e56bd253; tools/acc/ATLAS_TRANSFER_TRANSPORT_v1.md section 1; ACCSublevelBarrier.lean on proof/acc-sublevel-barriers-2026-09-19 at 471cdc6f84c6b1b9702ead754106de94a36c3264.",
-      "credit": "Jeromie N. Beasley and the Mad Hatters ACC team; the reading was prompted by the Atlas card GRAPH-SUBGRAPH-CAPACITY.",
+      "credit": "Jeromie Beasley and the Mad Hatters ACC team; the reading was prompted by the Atlas card GRAPH-SUBGRAPH-CAPACITY.",
       "sources": [
         {"label": "ATLAS_TRANSFER_TRANSPORT_v1.md (branch claude/confident-fermi-09rd02)", "url": "https://github.com/dicipler-pixel/operator-first/blob/claude/confident-fermi-09rd02/tools/acc/ATLAS_TRANSFER_TRANSPORT_v1.md"},
         {"label": "PR #69 ACC proof track", "url": "https://github.com/dicipler-pixel/operator-first/pull/69"}
@@ -129,7 +129,7 @@
       "failure_mode": "A search heuristic, not a bound. No signal at records 46-60; P2 ties the best sibling on 62% of steps so plateaus are common; offline sibling-rank proxies for breaking the ties (Tests A and B of the ledger) and the trace-chain eye (B69/B79/B83) were negative; the Whitehead-minimal frame as a score was weaker than P2.",
       "evidence_status": "Measured with pre-registered kill conditions: ties ac-03060 at 28 and sac-03060 at 30 on a one-team row (+1.0, submission 2638, 28 September 2026); record ties for ac-03305 and ac-01629 in A/B; negatives recorded at full size.",
       "verification_scope": "tools/acc/METHODS_PLAYBOOK.md win log; research/acc/live/ATLAS_AC_LEDGER.md (B31 line, Tests A and B); research/acc/live/IDEAS.md entries 07:20Z and 08:55Z of 28 September and line 1668 (trace-chain A/B). Official verifier on every submitted line.",
-      "credit": "Idea from the Atlas bridge B31 (Jeromie N. Beasley); implementation and tests by the ACC sessions.",
+      "credit": "Idea from the Atlas bridge B31 (Jeromie Beasley); implementation and tests by the ACC sessions.",
       "sources": [
         {"label": "ATLAS_AC_LEDGER.md (this branch)", "url": "https://github.com/dicipler-pixel/operator-first/blob/claude/gallant-bardeen-0pgpae/research/acc/live/ATLAS_AC_LEDGER.md"},
         {"label": "METHODS_PLAYBOOK.md win log (this branch)", "url": "https://github.com/dicipler-pixel/operator-first/blob/claude/gallant-bardeen-0pgpae/tools/acc/METHODS_PLAYBOOK.md"}

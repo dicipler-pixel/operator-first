@@ -24,7 +24,7 @@ tools/acc/METHODS_PLAYBOOK.md win log; research/acc/live/ATLAS_AC_LEDGER.md (B31
 
 ## Credit
 
-Idea from the Atlas bridge B31 (Jeromie N. Beasley); implementation and tests by the ACC sessions.
+Idea from the Atlas bridge B31 (Jeromie Beasley); implementation and tests by the ACC sessions.
 
 ## Next step
 

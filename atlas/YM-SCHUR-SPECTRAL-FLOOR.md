@@ -24,7 +24,7 @@ research/yang_mills_2026_09_09/cross_theorem/lean/ modules named in the registry
 
 ## Credit
 
-Jeromie N. Beasley; Schur complement and interlacing inequalities are standard.
+Jeromie Beasley; Schur complement and interlacing inequalities are standard.
 
 ## Next step
 

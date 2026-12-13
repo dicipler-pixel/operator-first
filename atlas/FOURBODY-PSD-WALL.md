@@ -24,7 +24,7 @@ OperatorFirst.FourBodyPSDWallBridge module on PR #26; axiom audit and kernel rec
 
 ## Credit
 
-Jeromie N. Beasley; standard PSD and Schur-complement algebra.
+Jeromie Beasley; standard PSD and Schur-complement algebra.
 
 ## Next step
 

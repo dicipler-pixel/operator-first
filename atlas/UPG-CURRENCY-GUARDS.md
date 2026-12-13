@@ -24,7 +24,7 @@ See research/upg/verification.json and integration report; original UPG gates ar
 
 ## Credit
 
-Jeromie N. Beasley research program; standard projector, Schur, spectral and knot methods retain their original attribution. No broad novelty claim.
+Jeromie Beasley research program; standard projector, Schur, spectral and knot methods retain their original attribution. No broad novelty claim.
 
 ## Next step
 
