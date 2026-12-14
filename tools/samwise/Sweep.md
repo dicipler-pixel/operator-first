@@ -24,7 +24,7 @@ Across all targets the 37 clean combinations flagged 954 non-package paths. The 
 
 [Open Operator First PRs](https://github.com/dicipler-pixel/operator-first/pulls) were enumerated through GitHub. The [Sweep.csv](Sweep.csv) table gives each exact PR tip, target name, current target SHA, merge base, GitHub-reported base SHA, counts and source link. There were 16 PRs targeting main and 26 targeting other branches. All 42 heads matched their remote refs. In 20 cases the tip of the target branch had advanced beyond the shared ancestor. The GitHub base SHA matched the computed merge base in all cases. The no-rename file counts agreed with GitHub.
 
-Checker SHA-256 `a2a85a8f37102d9f5f2143b57145c14b064598e75239fd8d5ecaf57d28e58fd5`. Reproduce each tested row from a separate trusted copy of the checker with the relevant Git objects available in the clone. Replace the shell variables below with that row's values. The comparison uses the PR's own delta and full metadata at its tip. The second trial is reported separately in the dry_merge, dry_metadata and dry_other CSV columns.
+Checker SHA-256 `c6a720d09734fe1673053cd8a986a978fbb323f48513d4808660ee00121e3361`. Reproduce each tested row from a separate trusted copy of the checker with the relevant Git objects available in the clone. Replace the shell variables below with that row's values. The comparison uses the PR's own delta and full metadata at its tip. The second trial is reported separately in the dry_merge, dry_metadata and dry_other CSV columns.
 
 ```sh
 common=$(git -C "$repo" merge-base "$target" "$head_sha")

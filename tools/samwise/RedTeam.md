@@ -19,7 +19,7 @@ The script reads only the five public policy records from the reference commit. 
 |---|---|
 | `redteam33.py` | `30f041d555f32738b5e48c484de4c7ee284d363cd379e9b12a3f1097f5c43b45` |
 | `redteam33.out` | `7ffeec83ff46b511b0668ecda5731f01d1623d630942aaa860b547bbd6c810e2` |
-| `check_rule33.py` | `a2a85a8f37102d9f5f2143b57145c14b064598e75239fd8d5ecaf57d28e58fd5` |
+| `check_rule33.py` | `c6a720d09734fe1673053cd8a986a978fbb323f48513d4808660ee00121e3361` |
 
 ## Full result
 

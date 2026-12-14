@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 
+RULE = 33
 SOURCE = "dicipler-pixel/operator-first@ba30c5fe53b7fd15857e50097250b40a381b5e07"
 POLICY = {
     "source": SOURCE,
@@ -214,7 +215,7 @@ def check(repo, head, base, policy):
                     errors.append([path, reason])
             except ValueError as exc:
                 errors.append([path, str(exc)])
-    return dict(rule=29, source=policy["source"], head=head, base=base,
+    return dict(rule=RULE, source=policy["source"], head=head, base=base,
                 scope="metadata+changes" if base else "metadata-only",
                 changed=len(changed), observed_sha256=actual, errors=errors,
                 status="FAIL" if errors else "PASS")
@@ -232,7 +233,7 @@ def main():
             raise ValueError("empty base")
         report = check(args.repo, args.head, args.base, load_policy(args.policy))
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
-        print(json.dumps(dict(rule=29, status="ERROR", message=str(exc))))
+        print(json.dumps(dict(rule=RULE, status="ERROR", message=str(exc))))
         return 2
     print(json.dumps(report, sort_keys=True))
     return int(bool(report["errors"]))

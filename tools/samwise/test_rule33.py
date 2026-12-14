@@ -60,7 +60,18 @@ class Rule33(unittest.TestCase):
                             "--base", self.base, "--policy", str(self.pins)],
                            capture_output=True, text=True)
         self.assertEqual(c.returncode, int(bool(paths)), c.stdout + c.stderr)
-        self.assertEqual({p for p, _ in json.loads(c.stdout)["errors"]}, set(paths))
+        report = json.loads(c.stdout)
+        self.assertEqual(report["rule"], 33)
+        self.assertEqual(report["status"], "FAIL" if paths else "PASS")
+        self.assertEqual({p for p, _ in report["errors"]}, set(paths))
+
+    def test_cli_error_rule(self):
+        c = subprocess.run([sys.executable, gate.__file__, "--repo", str(self.repo),
+                            "--head", "noSuchRevision"], capture_output=True, text=True)
+        self.assertEqual(c.returncode, 2, c.stdout + c.stderr)
+        report = json.loads(c.stdout)
+        self.assertEqual(report["rule"], 33)
+        self.assertEqual(report["status"], "ERROR")
 
     def test_accepted(self):
         self.write("result.py", code())
