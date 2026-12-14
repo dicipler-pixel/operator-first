@@ -64,7 +64,11 @@ def packet_grade(readme, expected):
                 continue
             if line.startswith(("    ", "\t", ">")):
                 continue
-        # Keep the visible part of a field preceding an inline comment.
+        # Only a physical line opener can begin a multiline HTML block.
+        # Track this before consuming spans, escapes or an earlier comment.
+        block_start = not hidden_until and re.match(
+            r" {0,3}(?=<!--|<(?:pre|code|script|style|textarea)\b[^>]*>)", line, re.I)
+
         visible = ""
         while line:
             if hidden_until:
@@ -92,6 +96,17 @@ def packet_grade(readme, expected):
                 if after is not None:
                     line, index = after
                 continue
+            if not block_start:
+                # A complete inline comment hides only its own contents.
+                # An example in prose must never swallow the next field.
+                end = line.find("-->", tag.end()) if not tag[1] else -1
+                if end >= 0:
+                    line = line[end + 3:]
+                else:
+                    visible += tag[0]
+                    line = line[tag.end():]
+                continue
+            block_start = False
             if tag[1] and tag[1].lower() in ("pre", "code", "textarea"):
                 # The rendered content is visible. Retain a marker so a
                 # qualifier after a declaration cannot silently disappear.

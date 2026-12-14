@@ -50,7 +50,9 @@ Expected stdout is `8 4` and a newline. The test does not count points on the cu
   fail. Write `Grade: measured` on its own line outside examples. Fenced code, indented code,
   block quotes and HTML comments cannot declare the grade. The shared function
   `atlas_gate.packet_grade(readme, expected)` returns the matching label or raises `ValueError`.
-  A literal HTML opener inside a backtick span cannot hide later declarations.
+  Only a line-leading HTML opener can start a multiline block. Mid-line
+  examples such as `<!--` and `<pre>` cannot hide later declarations, even
+  without backticks. A complete inline comment hides only its own contents.
   Visible inline qualifiers (including HTML code) invalidate a bare grade.
   Only call it for registered packets. Legacy multi-claim paragraphs have their own review rule.
 - **Identity.** Every changed packet needs an `id` distinct from other changed packets and from

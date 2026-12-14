@@ -111,6 +111,23 @@ class Grade(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "found 2"):
             packet_grade("Grade: measured\nExample `a\n\nGrade: open\nb`", "measured")
 
+    def test_midline_examples_do_not_start_html_blocks(self):
+        from atlas_gate import packet_grade
+        for example in ("Example <!-- in prose.", "Example <pre> in prose.",
+                        "Example `x`<!--`y` in prose.", "Example `<!--` in prose.",
+                        "Example `x`<pre>`y` in prose.", "Example <PRE class='a'>",
+                        "<!-- note --> Example <!-- in prose.", "Example <code>"):
+            with self.subTest(example=example):
+                text = f"{example}\n\nGrade: open\n"
+                self.assertEqual(packet_grade(text, "open"), "open")
+                with self.assertRaisesRegex(ValueError, "found 2"):
+                    packet_grade("Grade: measured\n\n" + text, "measured")
+        for block in ("<!--\nGrade: open\n-->", "  <pre>\nGrade: open\n</pre>"):
+            with self.subTest(block=block):
+                self.assertEqual(packet_grade("Grade: measured\n\n" + block, "measured"), "measured")
+        with self.assertRaises(ValueError):
+            packet_grade("Grade: measured <!-- note --> never measured", "measured")
+
     def test_visible_suffix_is_part_of_grade(self):
         from atlas_gate import packet_grade
         for suffix in ("<code>never measured</code>", "`never measured`", "<pre>open</pre>"):
