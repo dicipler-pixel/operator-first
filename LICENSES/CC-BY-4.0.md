@@ -1,12 +1,12 @@
 # Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Unless a file states otherwise, original scholarly prose, research notes, documentation, tables, diagrams, figures, and original research datasets owned by Jeromie N. Beasley in this repository are licensed under the Creative Commons Attribution 4.0 International license.
+Unless a file states otherwise, original scholarly prose, research notes, documentation, tables, diagrams, figures, and original research datasets owned by Jeromie Beasley in this repository are licensed under the Creative Commons Attribution 4.0 International license.
 
 You may share and adapt the licensed material for any purpose, including commercially, subject to the license conditions. In particular, when required by the license, users must provide appropriate credit, link the license, and indicate whether changes were made.
 
 Creator attribution:
 
-**Jeromie N. Beasley**
+**Jeromie Beasley**
 
 Source repository:
 
