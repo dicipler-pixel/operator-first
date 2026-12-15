@@ -1,0 +1,48 @@
+name: Samwise Rule 33 pilot
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rule33-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Test candidate against synthetic repositories
+        run: python3 -B -m unittest discover -s tools/samwise -p 'test_rule33.py' -v
+      - name: Check pinned metadata and report changed files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          checker=tools/samwise/check_rule33.py
+          if [[ -z "$BASE" ]]; then
+            echo 'Manual run checks the selected snapshot only.' >> "$GITHUB_STEP_SUMMARY"
+            python3 -I "$checker" --repo . --head HEAD
+            exit
+          fi
+          git cat-file -e "$BASE^{commit}"
+          if ! git cat-file -e "$BASE:$checker" 2>/dev/null; then
+            echo 'Bootstrap only. No installed checker on base. No changed-file verdict.' >> "$GITHUB_STEP_SUMMARY"
+            python3 -I "$checker" --repo . --head HEAD
+            exit
+          fi
+          trusted="$RUNNER_TEMP/samwise-base.py"
+          git show "$BASE:$checker" > "$trusted"
+          python3 -I "$trusted" --repo . --head HEAD
+          result=0
+          python3 -I "$trusted" --repo . --head HEAD --base "$BASE" > "$RUNNER_TEMP/rule33.json" || result=$?
+          cat "$RUNNER_TEMP/rule33.json"
+          case "$result" in
+            0) echo 'Changed files passed the pilot.' >> "$GITHUB_STEP_SUMMARY" ;;
+            1) echo '::warning::License review required. Changed files are advisory during migration.'
+               echo 'Review required. See the JSON findings in the log. Pilot only.' >> "$GITHUB_STEP_SUMMARY" ;;
+            *) exit "$result" ;;
+          esac
